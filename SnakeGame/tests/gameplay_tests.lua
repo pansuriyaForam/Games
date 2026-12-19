@@ -91,6 +91,37 @@ function M.runAll()
         assertEqual(snake.body[1].y, 5, "snake should not reverse")
     end)
 
+
+    test("eating food grows the snake by one segment", function()
+        snake.reset()
+        ui.reset()
+        ui.gameState = "playing"
+        food.x, food.y = 6, 5
+        snake.move()
+        assertEqual(ui.score, 1, "score should increase")
+        assertEqual(#snake.body, 4, "snake should grow by one segment")
+        assertEqual(utils.checkCollision(food.x, food.y, snake.body), false, "new food should not overlap snake")
+    end)
+
+    test("filling the final board cell triggers victory", function()
+        snake.reset()
+        ui.reset()
+        ui.gameState = "playing"
+        snake.body = {}
+        for y = 1, settings.gridHeight do
+            for x = 1, settings.gridWidth do
+                if not (x == settings.gridWidth and y == settings.gridHeight) then
+                    snake.body[#snake.body + 1] = { x = x, y = y }
+                end
+            end
+        end
+        snake.body[1] = { x = settings.gridWidth - 1, y = settings.gridHeight }
+        food.x, food.y = settings.gridWidth, settings.gridHeight
+        snake.move()
+        assertEqual(ui.gameState, "victory", "full board should finish as a win")
+        assertEqual(#snake.body, settings.gridWidth * settings.gridHeight, "snake should occupy every board cell")
+    end)
+
     print(string.format("\nSnakeGame tests: %d passed, %d failed.", passed, failed))
     return failed == 0
 end
