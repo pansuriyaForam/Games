@@ -1,0 +1,26 @@
+name: Lua game tests
+
+on:
+  push:
+    branches: [main, "chore/**", "feature/**", "fix/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  love-tests:
+    name: Built-in LÖVE test suites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install LÖVE and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes love xvfb
+
+      - name: Run Echoes of the Labyrinth tests
+        run: xvfb-run -a love Echoes-of-the-Labyrinth --test
+
+      - name: Run SNAKEVERSE tests
+        run: xvfb-run -a love SNAKEVERSE-Source --test
