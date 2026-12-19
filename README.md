@@ -121,6 +121,8 @@ A GitHub Actions workflow also checks Lua syntax across the repository before ru
 
 ## Development notes
 
+See [AUDIT.md](AUDIT.md) for the current audit findings, regression coverage, and remaining manual checks.
+
 - Each game owns its configuration and runtime entry point; run it from the repository root as shown above.
 - Keep gameplay rules separate from rendering and input where the existing project architecture supports it.
 - Prefer deterministic tests for algorithms and state transitions.
