@@ -1,53 +1,96 @@
 local particles = {}
+local emissionTimer = 0
 
-function love.load() 
+local WINDOW_WIDTH = 600
+local WINDOW_HEIGHT = 800
+local EMISSION_INTERVAL = 0.025 -- 40 particles per second while the mouse is held
+local MAX_PARTICLES = 1200
+
+local function spawnParticle(x, y)
+    local speed = love.math.random(100, 150) / 100
+    local directionX = love.math.random(-150, 150) * speed
+    local directionY = love.math.random(-150, 150) * speed
+
+    particles[#particles + 1] = {
+        x = x,
+        y = y,
+        size = love.math.random(2, 6),
+        alpha = 1,
+        lifespan = love.math.random(1, 3),
+        speedX = directionX,
+        speedY = directionY,
+        r = love.math.random(0, 255) / 255,
+        g = love.math.random(0, 255) / 255,
+        b = love.math.random(0, 255) / 255
+    }
+end
+
+function love.load()
     love.window.setTitle("Cosmic Particles")
-    love.window.setMode(600, 800, {resizable = false})
+    love.window.setMode(WINDOW_WIDTH, WINDOW_HEIGHT, { resizable = false })
     love.graphics.setBackgroundColor(0, 0, 0)
 end
 
 function love.update(dt)
-    if love.mouse.isDown(1) then 
+    if love.mouse.isDown(1) and #particles < MAX_PARTICLES then
+        emissionTimer = emissionTimer + dt
         local x, y = love.mouse.getPosition()
-        local speedBoost = math.random(100, 150) / 100  
 
-        table.insert(particles, {
-            x = x,
-            y = y,
-            size = math.random(2, 6),
-            alpha = 1,
-            lifespan = math.random(1, 3),
-            speedX = math.random(-150, 150) * dt * speedBoost * math.random(1, 3),  
-            speedY = math.random(-150, 150) * dt * speedBoost * math.random(1, 3),
-            
-            --Normalize RGB values (0-255 → 0-1)
-            r = math.random(0, 255) / 255,
-            g = math.random(0, 255) / 255,
-            b = math.random(0, 255) / 255,
-        })
-    end  
+        while emissionTimer >= EMISSION_INTERVAL and #particles < MAX_PARTICLES do
+            emissionTimer = emissionTimer - EMISSION_INTERVAL
+            spawnParticle(x, y)
+        end
+    else
+        -- Do not accumulate a burst while the mouse is released or the cap is reached.
+        emissionTimer = 0
+    end
 
+    local width, height = love.graphics.getDimensions()
     for i = #particles, 1, -1 do
-        local p = particles[i]
-        p.x = p.x + p.speedX
-        p.y = p.y + p.speedY
-        p.alpha = p.alpha - (1 / p.lifespan) * dt
+        local particle = particles[i]
 
-        if p.x <= 0 or p.x >= 600 then p.speedX = -p.speedX end
-        if p.y <= 0 or p.y >= 800 then p.speedY = -p.speedY end
+        -- Velocities are expressed in pixels per second.
+        particle.x = particle.x + particle.speedX * dt
+        particle.y = particle.y + particle.speedY * dt
+        particle.alpha = math.max(0, particle.alpha - dt / particle.lifespan)
 
-        if p.alpha <= 0 then table.remove(particles, i) end
+        if particle.x < particle.size then
+            particle.x = particle.size
+            particle.speedX = math.abs(particle.speedX)
+        elseif particle.x > width - particle.size then
+            particle.x = width - particle.size
+            particle.speedX = -math.abs(particle.speedX)
+        end
+
+        if particle.y < particle.size then
+            particle.y = particle.size
+            particle.speedY = math.abs(particle.speedY)
+        elseif particle.y > height - particle.size then
+            particle.y = height - particle.size
+            particle.speedY = -math.abs(particle.speedY)
+        end
+
+        if particle.alpha <= 0 then
+            table.remove(particles, i)
+        end
     end
 end
 
-function love.draw() 
+function love.draw()
     love.graphics.setColor(0, 0, 0, 0.05)
-    love.graphics.rectangle("fill", 0, 0, 600, 800)
-    love.graphics.setBlendMode("add")
+    love.graphics.rectangle("fill", 0, 0, love.graphics.getDimensions())
 
-    for _, p in ipairs(particles) do 
-        love.graphics.setColor(p.r, p.g, p.b, p.alpha)
-        love.graphics.circle("fill", p.x, p.y, p.size)
+    love.graphics.setBlendMode("add")
+    for _, particle in ipairs(particles) do
+        love.graphics.setColor(
+            particle.r,
+            particle.g,
+            particle.b,
+            particle.alpha
+        )
+        love.graphics.circle("fill", particle.x, particle.y, particle.size)
     end
     love.graphics.setBlendMode("alpha")
+
+    love.graphics.setColor(1, 1, 1, 1)
 end
