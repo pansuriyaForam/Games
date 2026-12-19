@@ -1,0 +1,28 @@
+# LÖVE2D builds & packaged releases
+*.love
+*.AppImage
+*.exe
+*.dll
+*.zip
+*.tar.gz
+dist/
+build/
+releases/
+
+# Local save files & logs
+*.log
+*.sav
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
