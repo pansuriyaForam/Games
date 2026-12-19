@@ -4,33 +4,55 @@ local utils = require "utils"
 local food = {}
 
 function food.reset(snakeBody)
-    food.spawn(snakeBody)  -- Pass the snake's body here for collision checking
+    return food.spawn(snakeBody)
 end
 
+-- Select from available cells instead of retrying random coordinates forever.
+-- Returns false when the snake has filled the entire board.
 function food.spawn(snakeBody)
-    local newFood
-    repeat
-        newFood = {x=math.random(1, settings.gridWidth), y=math.random(1, settings.gridHeight)}
-    until not utils.checkCollision(newFood.x, newFood.y, snakeBody)  -- Use snake's body to check for collisions
-    food.x, food.y = newFood.x, newFood.y
+    local freeCells = {}
+
+    for y = 1, settings.gridHeight do
+        for x = 1, settings.gridWidth do
+            if not utils.checkCollision(x, y, snakeBody) then
+                freeCells[#freeCells + 1] = { x = x, y = y }
+            end
+        end
+    end
+
+    if #freeCells == 0 then
+        food.x, food.y = nil, nil
+        return false
+    end
+
+    local pick = freeCells[math.random(1, #freeCells)]
+    food.x, food.y = pick.x, pick.y
+    return true
 end
 
 function food.draw()
-    -- Outer glow effect
-    love.graphics.setColor(1, 0.2, 0.2, 0.2)  
-    love.graphics.circle("fill", (food.x - 0.5) * settings.gridSize, (food.y - 0.5) * settings.gridSize, settings.gridSize * 0.6)
+    if not food.x or not food.y then
+        return
+    end
 
-    -- Main food body with soft shading
+    local cx = (food.x - 0.5) * settings.gridSize
+    local cy = (food.y - 0.5) * settings.gridSize
+
+    love.graphics.setColor(1, 0.2, 0.2, 0.2)
+    love.graphics.circle("fill", cx, cy, settings.gridSize * 0.6)
+
     love.graphics.setColor(1, 0.2, 0.2, 0.8)
-    love.graphics.circle("fill", (food.x - 0.5) * settings.gridSize, (food.y - 0.5) * settings.gridSize, settings.gridSize * 0.4)
+    love.graphics.circle("fill", cx, cy, settings.gridSize * 0.4)
 
-    -- Highlight effect for depth
     love.graphics.setColor(1, 0.5, 0.5, 1)
-    love.graphics.circle("fill", (food.x - 0.45) * settings.gridSize, (food.y - 0.55) * settings.gridSize, settings.gridSize * 0.15)
+    love.graphics.circle(
+        "fill",
+        cx - settings.gridSize * 0.05,
+        cy - settings.gridSize * 0.05,
+        settings.gridSize * 0.15
+    )
 
-    -- Reset color
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(1, 1, 1, 1)
 end
-
 
 return food
