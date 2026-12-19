@@ -7,6 +7,11 @@ local particles = require "particles"
 local snake = {}
 local direction, nextDirection
 local moveTimer = 0
+local sounds = {}
+
+function snake.setSounds(soundEffects)
+    sounds = soundEffects or {}
+end
 
 function snake.reset()
     snake.body = {
@@ -51,7 +56,7 @@ function snake.move()
     if hitWall or hitSelf then
         ui.gameOver = true
         ui.gameState = "gameOver"
-        sounds.gameOver:play()
+        if sounds.gameOver then sounds.gameOver:play() end
         ui.triggerScreenShake(5)
         return
     end
@@ -61,7 +66,7 @@ function snake.move()
     if ateFood then
         ui.score = ui.score + 1
 
-        sounds.eatFood:play()
+        if sounds.eatFood then sounds.eatFood:play() end
         particles.createFoodParticles(food.x, food.y)
         ui.triggerScreenShake(2)
 
