@@ -7,7 +7,16 @@ local ui = require "ui"
 
 local sounds
 
-function love.load()
+function love.load(args)
+    if args then
+        for _, arg in ipairs(args) do
+            if arg == "--test" then
+                local passed = require("tests.gameplay_tests").runAll()
+                love.event.quit(passed and 0 or 1)
+                return
+            end
+        end
+    end
     love.window.setTitle("Cosmic Snake")
     love.window.setMode(
         settings.gridSize * settings.gridWidth,
@@ -19,8 +28,7 @@ function love.load()
         eatFood = love.audio.newSource("eat_food.mp3", "static"),
         gameOver = love.audio.newSource("game_over.wav", "static")
     }
-    -- snake.lua uses these shared sound effects.
-    _G.sounds = sounds
+    snake.setSounds(sounds)
 
     love.graphics.setBackgroundColor(0.05, 0.05, 0.1)
     background.generateBackgroundStars()
