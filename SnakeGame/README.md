@@ -1,94 +1,49 @@
-# Cosmic Snake: A Galactic Adventure 🚀🐍
+# Cosmic Snake
 
-A modern take on the classic Snake game, built with LÖVE2D. Guide your cosmic snake through a starry universe, collecting food, growing longer, and avoiding collisions. With dynamic visuals, smooth controls, and immersive sound effects, this game brings a fresh experience to a timeless classic.
+A classic grid-based Snake game built with Lua and LÖVE2D, with a starfield background, particle effects, sound effects, and persistent high scores.
 
----
+## Features
 
-## 🌟 Features
+- Keyboard controls using the arrow keys.
+- Fixed-step movement that retains elapsed time between frames.
+- Collision detection for walls and the snake's body, including safe movement into a tail cell that vacates on the same tick.
+- Food spawning that selects from available cells and safely detects a full board.
+- A board-cleared victory state when every cell is occupied.
+- High-score persistence through LÖVE's filesystem.
+- Screen shake, sound effects, and particle bursts.
 
-- **Dynamic Gradient Snake** – The snake changes colors dynamically as it grows.
-- **Cosmic Background** – A starry space environment with moving particles.
-- **Smooth Controls** – Responsive movement for an engaging experience.
-- **High Score Tracking** – Keeps track of your best performance.
-- **Sound Effects** – Eat food, hit the wall, and experience effects with sound.
+## Run
 
----
+Install [LÖVE2D](https://love2d.org/), then run from this directory:
 
-## 🎮 How to Play
-
-- **Objective**: Eat food to grow longer while avoiding collisions.
-- **Controls**:
-  - **Arrow Keys** – Move the snake (Up, Down, Left, Right).
-  - **R Key** – Restart the game after Game Over.
-
----
-
-## 🔧 Installation & Running the Game
-
-### 1️⃣ Install LÖVE2D  
-Download and install LÖVE2D from [love2d.org](https://love2d.org/).
-
-### 2️⃣ Clone the Repository  
 ```bash
-git clone https://github.com/pansuriyaForam/Lua.git
+love .
 ```
 
-### 3️⃣ Navigate to the Game Directory  
+Press **Enter** to start. Use the **arrow keys** to steer. Press **R** after a game over or board-clear victory to restart.
+
+## Tests
+
+Run the gameplay regression tests with:
+
 ```bash
-cd Lua/LOVE2D/SnakeGame
+love . --test
 ```
 
-### 4️⃣ Run the Game  
-- **Windows**:  
-  ```bash
-  start love .
-  ```
-- **Mac/Linux**:  
-  ```bash
-  love .
-  ```
+The tests cover free-cell food spawning, full-board handling, tail-safe collision, fixed-step timing, and reverse-input rejection.
 
----
+## Project structure
 
-## 📂 Project Structure  
+- `main.lua` — LÖVE callbacks, setup, and game-state routing.
+- `snake.lua` — movement, collision, growth, and rendering.
+- `food.lua` — food placement and rendering.
+- `particles.lua` — food-collection particle effects.
+- `background.lua` — animated starfield.
+- `ui.lua` — score, high score, screens, and screen shake.
+- `settings.lua` — board dimensions and movement interval.
+- `utils.lua` — grid collision helper.
+- `tests/gameplay_tests.lua` — gameplay regression tests.
 
-```
-SnakeGame/
-│── main.lua         # Core game loop and logic
-│── snake.lua        # Snake movement and mechanics
-│── food.lua         # Food spawning logic
-│── particles.lua    # Particle effects for visual enhancements
-│── ui.lua           # User interface elements (Score, Game Over screen)
-│── settings.lua     # Configurable game settings
-│── background.lua   # Starry cosmic background
-│── utils.lua        # Utility functions for game logic
-│── sounds/          # Sound assets (eat food, game over effects)
-│── README.md        # Project documentation
-```
+## License
 
----
-
-## 🛠 Future Plans
-
-- **Special Food Items** – Power-ups like speed boost or slow-down.
-- **New Game Modes** – Infinite mode, timed challenges.
-- **Leaderboard System** – Track scores across sessions.
-- **Multiplayer Support** – Compete with friends.
-
----
-
-## 🤝 Contributing
-
-Want to improve the game? Feel free to fork the repo, make changes, and submit a pull request! Suggestions and improvements are always welcome. 😊
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for more details.
-
----
-
-This project is a fun experiment and a learning experience. Excited to keep adding more features! 🚀🎮
-
-Download and Enjoy playing this game on Windows or Linux from [itich.io](https://pansuriyaforamben.itch.io/cosmic-snake-a-galactic-adventure)
+This project is covered by the repository's [MIT License](../LICENSE).
