@@ -8,8 +8,8 @@ local MAX_PARTICLES = 1200
 
 local function spawnParticle(x, y)
     local speed = love.math.random(100, 150) / 100
-    local directionX = love.math.random(-150, 150) * speed
-    local directionY = love.math.random(-150, 150) * speed
+    local directionX = love.math.random(-150, 150) * speed * love.math.random(1, 3)
+    local directionY = love.math.random(-150, 150) * speed * love.math.random(1, 3)
 
     particles[#particles + 1] = {
         x = x,
