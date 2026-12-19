@@ -112,11 +112,12 @@ The two projects with built-in automated suites can be tested with LÖVE:
 ```bash
 love Echoes-of-the-Labyrinth --test
 love SNAKEVERSE-Source --test
+love SnakeGame --test
 ```
 
 Both commands return a non-zero exit status when their test runner reports a failure. The suites cover selected gameplay and utility behavior; they are not exhaustive end-to-end tests of every screen, platform, or browser interaction.
 
-A GitHub Actions workflow runs these suites on pushes and pull requests.
+A GitHub Actions workflow also checks Lua syntax across the repository before running these suites on pushes and pull requests.
 
 ## Development notes
 
