@@ -110,12 +110,12 @@ function M.runAll()
         snake.body = {}
         for y = 1, settings.gridHeight do
             for x = 1, settings.gridWidth do
-                if not (x == settings.gridWidth and y == settings.gridHeight) then
+                if not ((x == settings.gridWidth - 1 or x == settings.gridWidth) and y == settings.gridHeight) then
                     snake.body[#snake.body + 1] = { x = x, y = y }
                 end
             end
         end
-        snake.body[1] = { x = settings.gridWidth - 1, y = settings.gridHeight }
+        table.insert(snake.body, 1, { x = settings.gridWidth - 1, y = settings.gridHeight })
         food.x, food.y = settings.gridWidth, settings.gridHeight
         snake.move()
         assertEqual(ui.gameState, "victory", "full board should finish as a win")
