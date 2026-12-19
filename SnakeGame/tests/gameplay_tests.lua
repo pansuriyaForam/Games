@@ -1,0 +1,98 @@
+-- Regression tests for SnakeGame gameplay edge cases.
+-- Run with: love . --test
+
+local settings = require("settings")
+local food = require("food")
+local snake = require("snake")
+local ui = require("ui")
+local utils = require("utils")
+
+local M = {}
+
+local function assertEqual(actual, expected, message)
+    assert(actual == expected, string.format("%s (expected %s, got %s)", message, tostring(expected), tostring(actual)))
+end
+
+function M.runAll()
+    local passed, failed = 0, 0
+    local function test(name, callback)
+        local ok, err = pcall(callback)
+        if ok then
+            passed = passed + 1
+            print("[PASS] " .. name)
+        else
+            failed = failed + 1
+            print("[FAIL] " .. name .. ": " .. tostring(err))
+        end
+    end
+
+    test("food spawns on an unoccupied cell", function()
+        local body = { { x = 1, y = 1 }, { x = 2, y = 1 } }
+        assertEqual(food.spawn(body), true, "spawn should succeed")
+        assertEqual(utils.checkCollision(food.x, food.y, body), false, "food must not overlap snake")
+    end)
+
+    test("food reports a full board instead of looping forever", function()
+        local body = {}
+        for y = 1, settings.gridHeight do
+            for x = 1, settings.gridWidth do
+                body[#body + 1] = { x = x, y = y }
+            end
+        end
+        assertEqual(food.spawn(body), false, "full board must reject spawn")
+        assertEqual(food.x, nil, "food X should be cleared")
+        assertEqual(food.y, nil, "food Y should be cleared")
+    end)
+
+    test("collision helper can ignore a vacating tail", function()
+        local body = {
+            { x = 5, y = 5 },
+            { x = 4, y = 5 },
+            { x = 4, y = 6 },
+            { x = 5, y = 6 }
+        }
+        assertEqual(utils.checkCollision(5, 6, body, false), true, "tail is occupied by default")
+        assertEqual(utils.checkCollision(5, 6, body, true), false, "vacating tail should be ignored")
+        assertEqual(utils.checkCollision(4, 5, body, true), true, "non-tail segments remain occupied")
+    end)
+
+    test("snake may move into its vacating tail without growing", function()
+        snake.reset()
+        snake.body = {
+            { x = 5, y = 5 },
+            { x = 4, y = 5 },
+            { x = 4, y = 6 },
+            { x = 5, y = 6 }
+        }
+        food.x, food.y = 10, 10
+        ui.gameState = "playing"
+        snake.handleInput("down")
+        snake.move()
+        assertEqual(snake.body[1].x, 5, "head X")
+        assertEqual(snake.body[1].y, 6, "head should enter old tail cell")
+        assertEqual(#snake.body, 4, "length should remain unchanged")
+    end)
+
+    test("fixed-step movement retains leftover frame time", function()
+        snake.reset()
+        food.x, food.y = 20, 20
+        ui.gameState = "playing"
+        snake.update(0.31)
+        assertEqual(snake.body[1].x, 7, "two movement ticks should be processed")
+        snake.update(0.14)
+        assertEqual(snake.body[1].x, 8, "retained time should trigger the next tick")
+    end)
+
+    test("reverse input is rejected", function()
+        snake.reset()
+        snake.handleInput("left")
+        snake.move()
+        assertEqual(snake.body[1].x, 6, "snake should continue moving right")
+        assertEqual(snake.body[1].y, 5, "snake should not reverse")
+    end)
+
+    print(string.format("\nSnakeGame tests: %d passed, %d failed.", passed, failed))
+    return failed == 0
+end
+
+return M
