@@ -24,3 +24,6 @@ jobs:
 
       - name: Run SNAKEVERSE tests
         run: xvfb-run -a love SNAKEVERSE-Source --test
+
+      - name: Run Cosmic Snake tests
+        run: xvfb-run -a love SnakeGame --test
