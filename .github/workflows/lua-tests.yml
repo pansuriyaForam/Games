@@ -17,7 +17,10 @@ jobs:
       - name: Install LÖVE and virtual display
         run: |
           sudo apt-get update
-          sudo apt-get install --yes love xvfb
+          sudo apt-get install --yes love xvfb lua5.1
+
+      - name: Check Lua syntax across the repository
+        run: find . -name "*.lua" -not -path "./.git/*" -print0 | xargs -0 -n1 luac5.1 -p
 
       - name: Run Echoes of the Labyrinth tests
         run: xvfb-run -a love Echoes-of-the-Labyrinth --test
