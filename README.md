@@ -1,91 +1,142 @@
-# Games — Lua & LÖVE2D Game Collection
+# Lua & LÖVE2D Games
 
-[[https://img.shields.io/badge/Play%20on-itch.io-FA5C5C?logo=itch.io&logoColor=white]](https://pansuriyaforamben.itch.io/)
-[[https://img.shields.io/badge/Engine-L%C3%96VE2D%2011.4%2B-EA316E?logo=lua&logoColor=white]](https://love2d.org/)
-[[https://img.shields.io/badge/License-MIT-blue.svg]](LICENSE)
-[[https://img.shields.io/badge/Contributions-Open%20(Approval%20Required]-brightgreen.svg)](CONTRIBUTING.md)
+A collection of playable games and interactive experiments built with **Lua** and **[LÖVE](https://love2d.org/)**. The repository includes arcade gameplay, procedural generation, pathfinding, progression systems, and a small real-time particle simulation.
 
-A curated collection of games and interactive simulations built with **Lua**, **LÖVE2D**, and **HTML5 Canvas** by **Foramben Rasikbhai Pansuriya**.
-
-Play published builds and browser editions on **[itch.io](https://pansuriyaforamben.itch.io/)**.
+The projects are maintained independently and can be run from their own directories.
 
 ## Projects
 
-| Project | Description | Tech Stack | Play / Source |
-| :--- | :--- | :--- | :--- |
-| **[SNAKEVERSE](SNAKEVERSE-Source/)** | Flagship neon cyberpunk snake arcade (v2.2) featuring 4 Classic modes, a 5-world Campaign with boss encounters, 5 Challenge scenarios, deterministic Offline Daily Runs, 7 unlockable skins, and 12 achievements. | Lua, LÖVE2D 11.4+, HTML5 Canvas & Web Audio | [Play on itch.io](https://pansuriyaforamben.itch.io/snakeverse) · [Source](SNAKEVERSE-Source/) |
-| **[Cosmic Snake](SnakeGame/)** | Galactic-themed arcade snake featuring a dynamic gradient snake, starry particle background, high-score tracking, and sound effects. | Lua, LÖVE2D | [Play on itch.io](https://pansuriyaforamben.itch.io/cosmic-snake-a-galactic-adventure) · [Source](SnakeGame/) |
-| **[AI-Dungeon-Maze](AI-Dungeon-Maze/)** | Procedurally generated dungeon maze with keyboard navigation and modular pathfinding/AI architecture. | Lua, LÖVE2D | [Source](AI-Dungeon-Maze/) |
-| **[LuaParticleSim](LuaParticleSim/)** | Real-time interactive particle physics simulation with randomized velocities, colors, edge collisions, and fade-out lifecycle. | Lua, LÖVE2D | [Source](LuaParticleSim/) |
+| Project | Description | Runtime |
+| --- | --- | --- |
+| [SNAKEVERSE](SNAKEVERSE-Source/) | Neon-themed snake arcade game with classic modes, campaign worlds, boss encounters, challenges, deterministic daily runs, unlockables, achievements, and local save data. Includes a standalone HTML5 edition. | LÖVE 11.4+ or a modern browser |
+| [Echoes of the Labyrinth](Echoes-of-the-Labyrinth/) | Procedurally generated maze exploration game. Uses iterative depth-first maze carving, breadth-first search for reachability and goal placement, collision-aware movement, and a camera. | LÖVE 11.4+ |
+| [Cosmic Snake](SnakeGame/) | A compact, classic snake game with a cosmic background, score persistence, sound effects, and particle feedback. | LÖVE |
+| [Lua Particle Simulation](LuaParticleSim/) | Interactive particle experiment with randomized motion, edge bouncing, color variation, and fade-out. | LÖVE |
 
-## Getting Started
+## Getting started
 
-### Prerequisites
+### Requirements
 
-- Install **[LÖVE2D](https://love2d.org/)** (v11.4 or v11.5 recommended) and ensure `love` is available in your system `PATH`.
-- To play **SNAKEVERSE** without installing LÖVE2D, open `SNAKEVERSE-Source/web/index.html` in any modern browser or play directly on [itch.io](https://pansuriyaforamben.itch.io/snakeverse).
+- Git
+- [LÖVE 11.4 or newer](https://love2d.org/) for the Lua games
+- A modern browser for the SNAKEVERSE web edition
 
-### Running Locally
+Confirm that LÖVE is installed and available on your command line:
 
 ```bash
-git clone [https://github.com/pansuriyaForam/Games.git](https://github.com/pansuriyaForam/Games.git)
+love --version
+```
+
+### Clone the repository
+
+```bash
+git clone https://github.com/pansuriyaForam/Games.git
 cd Games
-
-Run any project by passing its directory to `love`:
-
 ```
-# SNAKEVERSE (v2.2)
-```
+
+### Run a project
+
+Run each game from the repository root by passing its directory to LÖVE:
+
+```bash
 love SNAKEVERSE-Source
-```
-
-# Run SNAKEVERSE automated test suite
-```
-love SNAKEVERSE-Source --test
-```
-
-# Cosmic Snake
-```
+love Echoes-of-the-Labyrinth
 love SnakeGame
-```
-
-# AI-Dungeon-Maze
-```
-love AI-Dungeon-Maze
-```
-
-# LuaParticleSim
-```
 love LuaParticleSim
 ```
 
-### Contributing 
-This repository is open to community contributions, including bug fixes, gameplay enhancements, new levels/modes, documentation improvements, and new Lua/LÖVE2D projects.
+To play SNAKEVERSE in a browser, open [SNAKEVERSE-Source/web/index.html](SNAKEVERSE-Source/web/index.html), or use the published [itch.io page](https://pansuriyaforamben.itch.io/snakeverse).
 
-All contributions require maintainer review and explicit approval before merging. Direct pushes to `main` are not permitted. Please read CONTRIBUTING.md and CODE_OF_CONDUCT.md before opening an issue or Pull Request.
+## Controls
 
-### License
-This repository is licensed under the MIT License — see LICENSE for details. Third-party asset attributions for SNAKEVERSE are listed in SNAKEVERSE-Source/THIRD_PARTY_LICENSES.txt.
+### SNAKEVERSE
 
-## Links
-This repository is licensed under the MIT License — see LICENSE for details. Third-party asset attributions for SNAKEVERSE are listed in SNAKEVERSE-Source/THIRD_PARTY_LICENSES.txt.
+| Action | Keyboard |
+| --- | --- |
+| Move | Arrow keys or W/A/S/D |
+| Navigate menus | Arrow keys, W/A/S/D, or Tab |
+| Confirm | Enter or Space |
+| Pause / resume | P, Space, or Esc |
+| Restart run | R |
+| Mute audio | M |
+| Fullscreen | F11 |
 
-#### 2. `CONTRIBUTING.md` (Root — new)
+SNAKEVERSE also supports pointer and touch controls in its web edition. See [the full controls reference](SNAKEVERSE-Source/Documentation/Controls.md).
 
-# Contributing to `pansuriyaForam/Games`
+### Echoes of the Labyrinth
 
-Thank you for your interest in contributing! This repository is open for community contributions, and all Pull Requests are reviewed and merged **only after explicit approval by the repository maintainer (`@pansuriyaForam`)**.
+| Action | Key |
+| --- | --- |
+| Move | W/A/S/D or arrow keys |
+| Select maze size | 1 (Small), 2 (Medium), 3 (Large) |
+| Generate a new maze | R |
+| Continue after winning | Enter |
+| Quit | Esc |
 
-## Approval & Governance Policy
+### Cosmic Snake
 
-- **Maintainer approval is required:** Every Pull Request targeting `main` must be reviewed and approved by `@pansuriyaForam` before it can be merged.
-- **Discuss major changes first:** Before implementing large gameplay changes, new game projects, or architectural refactors, open a Feature Request issue so we can align on scope and design.
-- **Maintainer discretion:** To keep the repository consistent, clean, and maintainable, PRs that do not align with project quality standards or gameplay direction may be requested for revision or declined.
+Use the arrow keys to steer. Press Enter on the title screen to start and R to restart after a run ends.
 
-## How to Contribute
+### Lua Particle Simulation
 
-1. **Fork the repository** on GitHub.
-2. **Clone your fork locally:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/Games.git
-   cd Games
+Hold the left mouse button to emit particles at the pointer.
+
+## Project structure
+
+```text
+Games/
+├── .github/                     # Issue and pull request templates
+├── Echoes-of-the-Labyrinth/     # Procedural maze game
+│   ├── src/
+│   │   ├── core/                # Camera
+│   │   ├── entities/            # Player movement and collision
+│   │   └── world/               # Maze generation and queries
+│   └── tests/                   # Phase 2 test suite
+├── LuaParticleSim/              # Particle simulation
+├── SNAKEVERSE-Source/           # Main arcade game and browser edition
+│   ├── src/                     # Gameplay systems and UI modules
+│   ├── tests/                   # Phase-based test suites
+│   ├── Documentation/           # Controls and known limitations
+│   └── web/                     # Self-contained HTML5 edition
+├── SnakeGame/                   # Earlier Cosmic Snake implementation
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+## Tests
+
+The two projects with built-in automated suites can be tested with LÖVE:
+
+```bash
+love Echoes-of-the-Labyrinth --test
+love SNAKEVERSE-Source --test
+```
+
+Both commands return a non-zero exit status when their test runner reports a failure. The suites cover selected gameplay and utility behavior; they are not exhaustive end-to-end tests of every screen, platform, or browser interaction.
+
+A GitHub Actions workflow runs these suites on pushes and pull requests.
+
+## Development notes
+
+- Each game owns its configuration and runtime entry point; run it from the repository root as shown above.
+- Keep gameplay rules separate from rendering and input where the existing project architecture supports it.
+- Prefer deterministic tests for algorithms and state transitions.
+- Do not commit generated archives, local save data, editor state, or build output.
+- SNAKEVERSE's third-party asset and runtime attributions are documented in [THIRD_PARTY_LICENSES.txt](SNAKEVERSE-Source/THIRD_PARTY_LICENSES.txt).
+
+## Contributing
+
+Bug reports, focused fixes, documentation improvements, and well-scoped gameplay enhancements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening a pull request.
+
+## License
+
+The repository's original code is distributed under the MIT License; see [LICENSE](LICENSE). SNAKEVERSE also includes a third-party attribution inventory. Check the relevant notices before redistributing bundled assets or runtime components.
+
+## Author
+
+**Foram Pansuriya**
+
+- GitHub: [@pansuriyaForam](https://github.com/pansuriyaForam)
+- itch.io: [pansuriyaforamben](https://pansuriyaforamben.itch.io/)
